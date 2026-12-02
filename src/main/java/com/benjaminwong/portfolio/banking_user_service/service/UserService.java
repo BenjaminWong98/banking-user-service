@@ -1,0 +1,154 @@
+package com.benjaminwong.portfolio.banking_user_service.service;
+
+import com.benjaminwong.portfolio.banking_user_service.dto.*;
+import com.benjaminwong.portfolio.entity.UserEntity;
+import com.benjaminwong.portfolio.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class UserService {
+
+    private final UserRepository repository;
+    private final PaymentClient paymentClient;
+
+    public Flux<UserEntity> getAllUsers() {
+        log.info("Fetching all users from database");
+
+        return repository.findAll()
+                .doOnComplete(() -> log.info("Successfully fetched all users"));
+    }
+
+    public Mono<UserWithPaymentResp> getUserById(Long id) {
+
+        log.info("Fetching user by id: {}", id);
+
+        return repository.findById(id)
+                .switchIfEmpty(Mono.defer(() -> {
+                    log.warn("User not found with id: {}", id);
+                    return Mono.empty();
+                }))
+                .flatMap(user -> {
+                    log.info("User found: {}, calling Payment Service", user.id());
+
+                    return paymentClient.getPayments(List.of(user.id().toString()))
+                            .doOnNext(resp -> log.info("Payment response received for userId={}", user.id()))
+                            .map(payments -> {
+                                log.info("Mapping user + payment response for userId={}", user.id());
+
+                                return new UserWithPaymentResp(
+                                        user.id(),
+                                        user.username(),
+                                        user.email(),
+                                        payments.isEmpty() ? List.of() : payments.getFirst().payments()
+                                );
+                            });
+                })
+                .doOnSuccess(res -> log.info("Successfully built user-with-payment response"));
+    }
+
+    public Mono<List<UserWithPaymentResp>> getUsersWithPayments(int page) {
+
+        log.info("Fetching users with payments, page={}", page);
+
+        int size = 10;
+        int offset = page * size;
+
+        return repository.findPaginated(offset, size)
+                .collectList()
+                .doOnNext(users -> log.info("Fetched {} users from DB", users.size()))
+                .flatMap(users -> {
+
+                    List<String> userIds = users.stream()
+                            .map(u -> u.id().toString())
+                            .toList();
+
+                    log.info("Calling Payment Service for {} users", userIds.size());
+
+                    return paymentClient.getPayments(userIds)
+                            .map(payments -> {
+
+                                log.info("Payment batch response received, mapping results");
+
+                                Map<String, List<PaymentResp>> paymentMap =
+                                        payments.stream()
+                                                .collect(Collectors.toMap(
+                                                        PaymentBatchResp::userIds,
+                                                        PaymentBatchResp::payments
+                                                ));
+
+                                log.info("Mapping final response for users");
+
+                                return users.stream()
+                                        .map(user -> new UserWithPaymentResp(
+                                                user.id(),
+                                                user.username(),
+                                                user.email(),
+                                                paymentMap.getOrDefault(user.id().toString(), List.of())
+                                        ))
+                                        .toList();
+                            });
+                })
+                .doOnSuccess(res -> log.info("Successfully built paginated user-payment response"));
+
+    }
+
+    @Transactional
+    public Mono<UserEntity> createUser(UserCreateReq req) {
+        log.info("Creating new user with email: {}", req.email());
+
+        return Mono.just(new UserEntity(req.name()))
+                .map(user -> {
+                    user.setName(req.name());
+                    user.setEmail(req.email());
+                    return user;
+                })
+                .flatMap(repository::save)
+                .doOnSuccess(saved -> log.info("User created successfully with id={}", saved.getId()))
+                .doOnError(e -> log.error("Failed to create user: {}", e.getMessage()));
+    }
+
+    @Transactional
+    public Mono<UserEntity> deleteUser(Long id) {
+        log.info("Deleting user with id={}", id);
+
+        return repository.findById(id)
+                .flatMap(user -> repository.delete(user) // Delete the actual entity
+                        .then(Mono.just(user)))          // After delete, return the user
+                .doOnSuccess(user -> {
+                    if (user != null) {
+                        log.info("User deleted successfully id={}", id);
+                    }
+                })
+                .switchIfEmpty(Mono.error(new RuntimeException("User not found with id: " + id)));
+    }
+
+    public Mono<String> createUserAndPay(UserPaymentReq req) {
+
+        log.info("Creating payment request for userId={} amount={}", req.userId(), req.amount());
+
+        PaymentReq request = new PaymentReq(req.userId(), req.amount());
+
+        return paymentClient.callPayment(request)
+                .map(response -> {
+                    log.info("Payment response received: transactionId={}, status={}",
+                            response.transactionId(), response.status());
+
+                    return "Payment Status: " + response.status() +
+                            ", Transaction ID: " + response.transactionId();
+                })
+                .doOnError(err ->
+                        log.error("Payment API failed for userId={}", req.userId(), err)
+                );
+    }
+}

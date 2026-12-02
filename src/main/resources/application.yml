@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: User
+  r2dbc:
+    url: r2dbc:sqlserver://localhost:1433/maybank_demo_db?encrypt=true&trustServerCertificate=true
+    username: app_user
+    password: StrongPass123
+    pool:
+      enabled: true
+      initial-size: 5
+      max-size: 20
+      max-idle-time: 30m
+  sql:
+    init:
+      mode: always
+  reactor:
+    context-propagation: auto
+#  webflux:
+#    base-path: /users
+
+server:
+  port: 8082
+
+management:
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+    propagation:
+      type: W3C
+  otlp:
+    metrics:
+      export:
+        enabled: false
+    tracing:
+      export:
+        enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+logging:
+  file:
+    path: ./banking-user-service/logs

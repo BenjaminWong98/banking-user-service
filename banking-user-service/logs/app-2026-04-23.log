@@ -1,0 +1,72 @@
+2026-04-23 22:18:55.191 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Starting BankingUserServiceApplicationTests using Java 21.0.5 with PID 4500 (started by Benjamin Wong in C:\Users\Benjamin Wong\Documents\Portfolio\banking-user-service)
+2026-04-23 22:18:55.193 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - No active profile set, falling back to 1 default profile: "default"
+2026-04-23 22:18:55.424 [background-preinit] [INFO ] [o.h.validator.internal.util.Version] [] - HV000001: Hibernate Validator 9.0.1.Final
+2026-04-23 22:18:55.852 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 22:18:55.869 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 8 ms. Found 0 R2DBC repository interfaces.
+2026-04-23 22:18:56.074 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 22:18:56.225 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 149 ms. Found 1 R2DBC repository interface.
+2026-04-23 22:18:57.962 [main] [INFO ] [o.s.b.a.e.web.EndpointLinksResolver] [] - Exposing 3 endpoints beneath base path '/actuator'
+2026-04-23 22:18:58.233 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Started BankingUserServiceApplicationTests in 3.56 seconds (process running for 5.298)
+2026-04-23 22:20:50.576 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Starting BankingUserServiceApplicationTests using Java 21.0.5 with PID 2708 (started by Benjamin Wong in C:\Users\Benjamin Wong\Documents\Portfolio\banking-user-service)
+2026-04-23 22:20:50.577 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - No active profile set, falling back to 1 default profile: "default"
+2026-04-23 22:20:50.745 [background-preinit] [INFO ] [o.h.validator.internal.util.Version] [] - HV000001: Hibernate Validator 9.0.1.Final
+2026-04-23 22:20:51.101 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 22:20:51.116 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 7 ms. Found 0 R2DBC repository interfaces.
+2026-04-23 22:20:51.290 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 22:20:51.403 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 110 ms. Found 1 R2DBC repository interface.
+2026-04-23 22:20:52.957 [main] [INFO ] [o.s.b.a.e.web.EndpointLinksResolver] [] - Exposing 3 endpoints beneath base path '/actuator'
+2026-04-23 22:20:53.199 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Started BankingUserServiceApplicationTests in 3.025 seconds (process running for 4.369)
+2026-04-23 22:21:27.692 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Starting BankingUserServiceApplicationTests using Java 21.0.5 with PID 49316 (started by Benjamin Wong in C:\Users\Benjamin Wong\Documents\Portfolio\banking-user-service)
+2026-04-23 22:21:27.694 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - No active profile set, falling back to 1 default profile: "default"
+2026-04-23 22:21:27.850 [background-preinit] [INFO ] [o.h.validator.internal.util.Version] [] - HV000001: Hibernate Validator 9.0.1.Final
+2026-04-23 22:21:28.205 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 22:21:28.222 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 8 ms. Found 0 R2DBC repository interfaces.
+2026-04-23 22:21:28.399 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 22:21:28.510 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 109 ms. Found 1 R2DBC repository interface.
+2026-04-23 22:21:30.139 [main] [INFO ] [o.s.b.a.e.web.EndpointLinksResolver] [] - Exposing 3 endpoints beneath base path '/actuator'
+2026-04-23 22:21:30.392 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Started BankingUserServiceApplicationTests in 3.117 seconds (process running for 4.385)
+2026-04-23 22:24:46.704 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Starting BankingUserServiceApplicationTests using Java 21.0.5 with PID 47444 (started by Benjamin Wong in C:\Users\Benjamin Wong\Documents\Portfolio\banking-user-service)
+2026-04-23 22:24:46.706 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - No active profile set, falling back to 1 default profile: "default"
+2026-04-23 22:24:46.938 [background-preinit] [INFO ] [o.h.validator.internal.util.Version] [] - HV000001: Hibernate Validator 9.0.1.Final
+2026-04-23 22:24:47.446 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 22:24:47.463 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 8 ms. Found 0 R2DBC repository interfaces.
+2026-04-23 22:24:47.685 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 22:24:47.853 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 165 ms. Found 1 R2DBC repository interface.
+2026-04-23 22:24:49.793 [main] [INFO ] [o.s.b.a.e.web.EndpointLinksResolver] [] - Exposing 3 endpoints beneath base path '/actuator'
+2026-04-23 22:24:50.126 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Started BankingUserServiceApplicationTests in 3.964 seconds (process running for 5.523)
+2026-04-23 22:27:17.018 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Starting BankingUserServiceApplicationTests using Java 21.0.5 with PID 31456 (started by Benjamin Wong in C:\Users\Benjamin Wong\Documents\Portfolio\banking-user-service)
+2026-04-23 22:27:17.020 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - No active profile set, falling back to 1 default profile: "default"
+2026-04-23 22:27:17.220 [background-preinit] [INFO ] [o.h.validator.internal.util.Version] [] - HV000001: Hibernate Validator 9.0.1.Final
+2026-04-23 22:27:17.621 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 22:27:17.640 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 8 ms. Found 0 R2DBC repository interfaces.
+2026-04-23 22:27:17.840 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 22:27:18.007 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 164 ms. Found 1 R2DBC repository interface.
+2026-04-23 22:27:19.827 [main] [INFO ] [o.s.b.a.e.web.EndpointLinksResolver] [] - Exposing 3 endpoints beneath base path '/actuator'
+2026-04-23 22:27:20.106 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Started BankingUserServiceApplicationTests in 3.585 seconds (process running for 5.058)
+2026-04-23 22:37:56.920 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Starting BankingUserServiceApplicationTests using Java 21.0.5 with PID 6328 (started by Benjamin Wong in C:\Users\Benjamin Wong\Documents\Portfolio\banking-user-service)
+2026-04-23 22:37:56.923 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - No active profile set, falling back to 1 default profile: "default"
+2026-04-23 22:37:57.139 [background-preinit] [INFO ] [o.h.validator.internal.util.Version] [] - HV000001: Hibernate Validator 9.0.1.Final
+2026-04-23 22:37:57.610 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 22:37:57.637 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 11 ms. Found 0 R2DBC repository interfaces.
+2026-04-23 22:37:57.902 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 22:37:58.073 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 168 ms. Found 1 R2DBC repository interface.
+2026-04-23 22:37:59.834 [main] [INFO ] [o.s.b.a.e.web.EndpointLinksResolver] [] - Exposing 3 endpoints beneath base path '/actuator'
+2026-04-23 22:38:00.094 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Started BankingUserServiceApplicationTests in 3.669 seconds (process running for 5.079)
+2026-04-23 23:26:50.267 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Starting BankingUserServiceApplicationTests using Java 21.0.5 with PID 29852 (started by Benjamin Wong in C:\Users\Benjamin Wong\Documents\Portfolio\banking-user-service)
+2026-04-23 23:26:50.270 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - No active profile set, falling back to 1 default profile: "default"
+2026-04-23 23:26:50.523 [background-preinit] [INFO ] [o.h.validator.internal.util.Version] [] - HV000001: Hibernate Validator 9.0.1.Final
+2026-04-23 23:26:51.065 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 23:26:51.087 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 11 ms. Found 0 R2DBC repository interfaces.
+2026-04-23 23:26:51.377 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 23:26:51.569 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 188 ms. Found 1 R2DBC repository interface.
+2026-04-23 23:26:53.791 [main] [INFO ] [o.s.b.a.e.web.EndpointLinksResolver] [] - Exposing 3 endpoints beneath base path '/actuator'
+2026-04-23 23:26:54.102 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Started BankingUserServiceApplicationTests in 4.359 seconds (process running for 6.313)
+2026-04-23 23:32:07.075 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Starting BankingUserServiceApplicationTests using Java 21.0.5 with PID 16940 (started by Benjamin Wong in C:\Users\Benjamin Wong\Documents\Portfolio\banking-user-service)
+2026-04-23 23:32:07.076 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - No active profile set, falling back to 1 default profile: "default"
+2026-04-23 23:32:07.277 [background-preinit] [INFO ] [o.h.validator.internal.util.Version] [] - HV000001: Hibernate Validator 9.0.1.Final
+2026-04-23 23:32:07.645 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 23:32:07.663 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 8 ms. Found 0 R2DBC repository interfaces.
+2026-04-23 23:32:07.853 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2026-04-23 23:32:08.013 [main] [INFO ] [o.s.d.r.c.RepositoryConfigurationDelegate] [] - Finished Spring Data repository scanning in 157 ms. Found 1 R2DBC repository interface.
+2026-04-23 23:32:09.762 [main] [INFO ] [o.s.b.a.e.web.EndpointLinksResolver] [] - Exposing 3 endpoints beneath base path '/actuator'
+2026-04-23 23:32:10.053 [main] [INFO ] [c.b.p.b.BankingUserServiceApplicationTests] [] - Started BankingUserServiceApplicationTests in 3.465 seconds (process running for 5.024)
