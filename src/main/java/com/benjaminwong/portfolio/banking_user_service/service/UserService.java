@@ -2,7 +2,9 @@ package com.benjaminwong.portfolio.banking_user_service.service;
 
 import com.benjaminwong.portfolio.banking_user_service.dto.*;
 import com.benjaminwong.portfolio.entity.UserEntity;
-import com.benjaminwong.portfolio.repository.UserRepository;
+import com.benjaminwong.portfolio.banking_user_service.repository.UserRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -36,7 +38,7 @@ public class UserService {
         return repository.findById(id)
                 .switchIfEmpty(Mono.defer(() -> {
                     log.warn("User not found with id: {}", id);
-                    return Mono.empty();
+                    return Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND));
                 }))
                 .flatMap(user -> {
                     log.info("User found: {}, calling Payment Service", user.id());
@@ -62,6 +64,9 @@ public class UserService {
         log.info("Fetching users with payments, page={}", page);
 
         int size = 10;
+        if (page < 0 || page > Integer.MAX_VALUE / size) {
+            return Mono.error(new ResponseStatusException(HttpStatus.BAD_REQUEST));
+        }
         int offset = page * size;
 
         return repository.findPaginated(offset, size)
@@ -75,6 +80,7 @@ public class UserService {
 
                     log.info("Calling Payment Service for {} users", userIds.size());
 
+                    if (userIds.isEmpty()) return Mono.just(List.<UserWithPaymentResp>of());
                     return paymentClient.getPayments(userIds)
                             .map(payments -> {
 
@@ -107,14 +113,8 @@ public class UserService {
     public Mono<UserEntity> createUser(UserCreateReq req) {
         log.info("Creating new user with email: {}", req.email());
 
-        return Mono.just(new UserEntity(req.name()))
-                .map(user -> {
-                    user.setName(req.name());
-                    user.setEmail(req.email());
-                    return user;
-                })
-                .flatMap(repository::save)
-                .doOnSuccess(saved -> log.info("User created successfully with id={}", saved.getId()))
+        return repository.save(new UserEntity(null, req.name(), null, req.email()))
+                .doOnSuccess(saved -> log.info("User created successfully with id={}", saved.id()))
                 .doOnError(e -> log.error("Failed to create user: {}", e.getMessage()));
     }
 
@@ -130,7 +130,7 @@ public class UserService {
                         log.info("User deleted successfully id={}", id);
                     }
                 })
-                .switchIfEmpty(Mono.error(new RuntimeException("User not found with id: " + id)));
+                .switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND)));
     }
 
     public Mono<String> createUserAndPay(UserPaymentReq req) {
@@ -146,9 +146,6 @@ public class UserService {
 
                     return "Payment Status: " + response.status() +
                             ", Transaction ID: " + response.transactionId();
-                })
-                .doOnError(err ->
-                        log.error("Payment API failed for userId={}", req.userId(), err)
-                );
+                });
     }
 }

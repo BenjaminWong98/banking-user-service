@@ -1,6 +1,6 @@
 spring:
   application:
-    name: User
+    name: user-service
   r2dbc:
     url: r2dbc:sqlserver://localhost:1433/maybank_demo_db?encrypt=true&trustServerCertificate=true
     username: app_user
@@ -13,33 +13,22 @@ spring:
   sql:
     init:
       mode: always
-  reactor:
-    context-propagation: auto
-#  webflux:
-#    base-path: /users
 
 server:
   port: 8082
 
 management:
-  tracing:
-    enabled: true
-    sampling:
-      probability: 1.0
-    propagation:
-      type: W3C
-  otlp:
-    metrics:
-      export:
-        enabled: false
-    tracing:
-      export:
-        enabled: false
   endpoints:
     web:
       exposure:
-        include: health,info,metrics,prometheus
+        include: health,info,metrics
 
-logging:
-  file:
-    path: ./banking-user-service/logs
+banking:
+  clients:
+    payment-service:
+      base-url: ${PAYMENT_SERVICE_URL:http://localhost:8083}
+  resilience:
+    policies:
+      payment-service:
+        max-attempts: 2
+        timeout: 3s

@@ -6,13 +6,18 @@
 	<parent>
 		<groupId>com.benjaminwong.portfolio</groupId>
 		<artifactId>banking-parent-pom</artifactId>
-		<version>1.0.0</version>
+		<version>0.0.1-SNAPSHOT</version>
 	</parent>
 
 	<artifactId>banking-user-service</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 
 	<dependencies>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<scope>provided</scope>
+		</dependency>
 
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -36,7 +41,8 @@
 
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-opentelemetry</artifactId>
+			<artifactId>spring-boot-webflux-test</artifactId>
+			<scope>test</scope>
 		</dependency>
 
 		<dependency>
@@ -48,6 +54,22 @@
 		<dependency>
 			<groupId>com.benjaminwong.portfolio</groupId>
 			<artifactId>banking-models</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.benjaminwong.portfolio</groupId>
+			<artifactId>common-response-webflux</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.benjaminwong.portfolio</groupId>
+			<artifactId>common-observability</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.benjaminwong.portfolio</groupId>
+			<artifactId>common-webflux</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.benjaminwong.portfolio</groupId>
+			<artifactId>common-resilience</artifactId>
 		</dependency>
 
 	</dependencies>
