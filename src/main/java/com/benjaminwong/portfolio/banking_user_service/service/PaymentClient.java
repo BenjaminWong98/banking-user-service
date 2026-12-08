@@ -7,9 +7,9 @@ import com.benjaminwong.portfolio.banking_user_service.dto.PaymentResp;
 import com.benjaminwong.portfolio.common.core.base.ApiResponse;
 import com.benjaminwong.portfolio.common.core.base.ServiceId;
 import com.benjaminwong.portfolio.common.core.exception.ExternalServiceException;
+import com.benjaminwong.portfolio.common.logging.DownstreamLog;
 import com.benjaminwong.portfolio.common.resilience.ResiliencePolicies;
 import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpStatus;
@@ -22,7 +22,6 @@ import reactor.core.publisher.Mono;
 
 import java.util.List;
 
-@Slf4j
 @Component
 public class PaymentClient {
 
@@ -41,8 +40,7 @@ public class PaymentClient {
     public Mono<PaymentResp> callPayment(PaymentReq request) {
 
         return resilience.execute(TARGET.getValue(), () -> post("/", request, PAYMENT))
-                .onErrorMap(CallNotPermittedException.class, error -> new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, null, error))
-                .doOnError(error -> log.warn("Payment write failed: target={}, error={}", TARGET.getValue(), error.getClass().getSimpleName()));
+                .onErrorMap(CallNotPermittedException.class, error -> new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, null, error));
     }
 
     public Mono<List<PaymentBatchResp>> getPayments(List<String> userIds) {
@@ -50,12 +48,14 @@ public class PaymentClient {
         return resilience.executeIdempotent(TARGET.getValue(), () -> post("/by-users", new PaymentBatchReq(userIds), HISTORY),
                         error -> error instanceof WebClientRequestException
                                 || error instanceof WebClientResponseException response && response.getStatusCode().is5xxServerError())
-                .onErrorMap(CallNotPermittedException.class, error -> new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, null, error))
-                .doOnError(error -> log.warn("Payment history lookup failed: target={}, error={}", TARGET.getValue(), error.getClass().getSimpleName()));
+                .onErrorMap(CallNotPermittedException.class, error -> new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, null, error));
     }
 
     private <T> Mono<T> post(String path, Object request, ParameterizedTypeReference<ApiResponse<T>> type) {
-        return webClient.post().uri(path).bodyValue(request)
+        return webClient.post().uri(path)
+                .attribute(DownstreamLog.TARGET_ATTRIBUTE, TARGET.getValue())
+                .attribute(DownstreamLog.ROUTE_ATTRIBUTE, path)
+                .bodyValue(request)
                 .retrieve()
                 .bodyToMono(type)
                 .flatMap(response -> Mono.justOrEmpty(response.data()))

@@ -1,5 +1,7 @@
 # Banking User Service
 
+For a selective logging override, see [application-local.yml](src/main/resources/application-local.yml). With the optional `local` profile, WebClient events go to `logs/user-local.log` instead of the downstream file. See the [shared logging guide](../banking-common-utils/docs/logging.md) for profile and routing details.
+
 The user service manages demo user records and combines user information with payment history. It stores users in SQL Server through Spring Data R2DBC and calls the transaction service using WebFlux `WebClient`. User response DTOs leave out password hashes. Credential-based registration belongs to the auth service.
 
 ## API

@@ -1,0 +1,14 @@
+banking:
+  logging:
+    routes:
+      '[banking.http.downstream.webclient]': application
+
+logging:
+  level:
+    banking.http.downstream.webclient: INFO
+  file:
+    name: logs/user-local.log
+  logback:
+    rollingpolicy:
+      file-name-pattern: 'logs/archive/user-local-%d{yyyy-MM-dd}.%i.log.gz'
+      max-history: 7
